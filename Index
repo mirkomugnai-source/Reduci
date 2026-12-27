@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f6f3f2;
+      --paper: #ffffff;
+      --ink: #1f1a1b;
+      --muted: #5d5355;
+      --line: #e2d8da;
+      --accent: #6b1d2f;
+      --accent-dark: #521423;
+      --accent-soft: #f5eaed;
+      --badge-bg: #6b1d2f;
+      --badge-ink: #ffffff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px;
+      font-family: "Georgia", "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .hero {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 20px 22px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--accent-dark);
+    }
+    .kicker {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffffff;
+      opacity: 0.88;
+      margin-bottom: 4px;
+    }
+    .hero h1 { margin: 0; font-size: 22px; font-weight: 600; color: #ffffff; }
+    .hero p {
+      margin: 6px 0 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13.5px;
+      color: #ffffff;
+      opacity: 0.94;
+    }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(82, 20, 35, 0.05);
+    }
+    .search-row { display: flex; gap: 8px; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    input[type="search"] {
+      flex: 1;
+      padding: 12px 14px;
+      font-size: 15.5px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+    }
+    input[type="search"]:focus {
+      outline: 2px solid rgba(107, 29, 47, 0.28);
+      border-color: var(--accent);
+    }
+    button {
+      padding: 11px 18px;
+      font-size: 14.5px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      background: var(--accent);
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { background: var(--accent-dark); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button.ghost {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent-dark);
+      padding: 7px 11px;
+      font-size: 12.5px;
+    }
+    .status {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 8px 2px 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .name { font-size: 18px; font-weight: 700; color: var(--ink); }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .badge {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+    }
+    .badge.ok { background: var(--accent-dark); color: #ffffff; }
+    .meta-line {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 6px 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+    }
+    .k { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; display: block; }
+    .v { color: var(--ink); font-weight: 500; }
+    .note-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12.5px;
+    }
+    .empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    @media (max-width: 640px) {
+      body { padding: 10px; }
+      .search-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="kicker">Archivio storico · 1945</div>
+      <h1>Elenco Reduci e Rimpatriati dalla Germania</h1>
+      <p>Ricerca nominativa per cognome, nome, paternità, luogo di nascita, matricola o campo di prigionia.</p>
+    </header>
+
+    <section class="panel">
+      <form class="search-row" onsubmit="event.preventDefault(); cerca();">
+        <label class="sr-only" for="q">Cerca nell’archivio</label>
+        <input id="q" type="search" placeholder="Es. Rossi Mario, Zara, 35355, Stalag..." autocomplete="off" />
+        <button id="btnCerca" type="submit">Cerca</button>
+      </form>
+    </section>
+
+    <div class="status">
+      <span id="stato" aria-live="polite">Scrivi almeno una parola e premi Cerca.</span>
+      <span id="copiato" style="color:var(--accent);font-weight:600;"></span>
+    </div>
+
+    <div id="risultati"></div>
+
+    <footer class="note-box">
+      <strong>Nota d’archivio:</strong> Le schede derivano da trascrizioni e possono contenere varianti ortografiche, omonimie o campi incompleti. La consultazione digitale non sostituisce la verifica documentale.
+    </footer>
+  </div>
+
+  <script>
+    let reqSeq = 0;
+
+    function cerca() {
+      const q = document.getElementById('q').value.trim();
+      if (!q) return;
+
+      const seq = ++reqSeq;
+      const btn = document.getElementById('btnCerca');
+      btn.disabled = true;
+      document.getElementById('stato').textContent = 'Ricerca nell’archivio in corso...';
+      document.getElementById('risultati').innerHTML = '';
+
+      google.script.run
+        .withSuccessHandler(rows => {
+          if (seq !== reqSeq) return;
+          btn.disabled = false;
+          render(rows);
+        })
+        .withFailureHandler(err => {
+          if (seq !== reqSeq) return;
+          btn.disabled = false;
+          const msg = err && err.message ? err.message : String(err);
+          document.getElementById('stato').textContent = 'Errore: ' + msg;
+        })
+        .searchRecords(q);
+    }
+
+    function render(rows) {
+      const box = document.getElementById('risultati');
+      const list = Array.isArray(rows) ? rows : [];
+
+      document.getElementById('stato').textContent = list.length
+        ? 'Trovate ' + list.length + ' schede (massimo 50 per ricerca).'
+        : 'Nessuna scheda trovata.';
+
+      if (!list.length) {
+        box.innerHTML = '<div class="panel empty">Prova con un solo cognome, una parte del nome o il numero di internamento.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(r => {
+        const nome = r['Cognome e Nome'] || 'Nominativo non indicato';
+        const prov = r['Provincia'] || '';
+        const cond = r['Condizione'] || '';
+        const matr = r['N° Internamento'] || '';
+        const campo = r['Campo / Indirizzo Prigionia'] || '';
+
+        const sintesi = [
+          prov ? 'Provincia: ' + prov : '',
+          campo ? 'Campo: ' + campo : ''
+        ].filter(Boolean).join(' · ');
+
+        const campi = Object.entries(r)
+          .filter(([k, v]) => k !== 'Cognome e Nome' && !k.startsWith('_') && String(v ?? '').trim() !== '')
+          .map(([k, v]) => '<div><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>')
+          .join('');
+
+        const citazione = [nome, prov, cond, matr ? 'Matr. ' + matr : '', campo].filter(Boolean).join(' — ');
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="name">${esc(nome)}</div>
+              <div class="badges">
+                ${cond ? '<span class="badge ok">' + esc(cond) + '</span>' : ''}
+                ${matr ? '<span class="badge">Matr. ' + esc(matr) + '</span>' : ''}
+                <button class="ghost copy-btn" type="button" data-citazione="${esc(citazione)}">Copia scheda</button>
+              </div>
+            </div>
+            ${sintesi ? '<div class="meta-line">' + esc(sintesi) + '</div>' : ''}
+            <div class="grid">${campi}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('risultati').addEventListener('click', e => {
+      const btn = e.target.closest('.copy-btn');
+      if (!btn) return;
+      copia(btn.dataset.citazione || '');
+    });
+
+    async function copia(txt) {
+      if (!txt) return;
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(txt);
+          ok = true;
+        }
+      } catch (_) {}
+
+      if (!ok) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+
+      const el = document.getElementById('copiato');
+      el.textContent = ok ? 'Scheda copiata' : 'Copia non riuscita';
+      setTimeout(() => { el.textContent = ''; }, 1800);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[m]));
+    }
+  </script>
+</body>
+</html>
